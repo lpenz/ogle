@@ -105,10 +105,14 @@ impl<SI: SysApi> ViewProjection<'_, SI> {
         *self.printed_status = false;
     }
 
-    fn process_line(&mut self, line: String) {
+    fn process_line(&mut self, now: Instant, line: String) {
+        let was_changed = self.differ.has_changed();
         self.differ.push(line);
         let mut differ = std::mem::take(self.differ);
         if differ.has_changed() {
+            if !was_changed && *self.total_runs > 0 {
+                self.println(ofmt!(&now, "change detected"));
+            }
             for line in &mut differ {
                 self.println(line);
             }
@@ -177,12 +181,12 @@ impl<SI: SysApi> Stream for View<SI> {
                             self.poll_next(cx)
                         }
                         EData::LineOut(line) => {
-                            this.process_line(line);
+                            this.process_line(now, line);
                             this.status_update_running(now);
                             self.poll_next(cx)
                         }
                         EData::LineErr(line) => {
-                            this.process_line(line);
+                            this.process_line(now, line);
                             this.status_update_running(now);
                             self.poll_next(cx)
                         }
@@ -193,7 +197,7 @@ impl<SI: SysApi> Stream for View<SI> {
                         }
                         EData::Done(sts) => {
                             let line = ofmt_timeless!("subprocess exited with {}", sts);
-                            this.process_line(line);
+                            this.process_line(now, line);
                             *this.duration = Some(&now - this.start);
                             // Sleeping starts now
                             *this.start = now;
@@ -230,7 +234,7 @@ impl<SI: SysApi> Stream for View<SI> {
                         this.differ.reset();
                         *this.start = now;
                         this.status_update_running(now);
-                        this.process_line(ofmt_timeless!("+ {}", this.cmd));
+                        this.process_line(now, ofmt_timeless!("+ {}", this.cmd));
                         *this.state = State::Running;
                         self.poll_next(cx)
                     }
