@@ -106,6 +106,14 @@ impl<SI: SysApi> ViewProjection<'_, SI> {
     }
 
     fn process_line(&mut self, now: Instant, line: String) {
+        self.process_line_displayed(now, line, None);
+    }
+
+    /// Pushes `line` into the differ, comparing it with previous runs,
+    /// and prints the changed lines. `display`, when given, is printed
+    /// instead of `line` for the line being pushed, so that the stored
+    /// version can stay stable across runs.
+    fn process_line_displayed(&mut self, now: Instant, line: String, display: Option<String>) {
         let was_changed = self.differ.has_changed();
         self.differ.push(line);
         let mut differ = std::mem::take(self.differ);
@@ -113,8 +121,13 @@ impl<SI: SysApi> ViewProjection<'_, SI> {
             if !was_changed && *self.total_runs > 0 {
                 self.println(ofmt!(&now, "change detected"));
             }
-            for line in &mut differ {
-                self.println(line);
+            let mut lines = (&mut differ).peekable();
+            while let Some(line) = lines.next() {
+                if lines.peek().is_none() {
+                    self.println(display.clone().unwrap_or(line));
+                } else {
+                    self.println(line);
+                }
             }
         }
         *self.differ = differ;
@@ -197,7 +210,8 @@ impl<SI: SysApi> Stream for View<SI> {
                         }
                         EData::Done(sts) => {
                             let line = ofmt_timeless!("subprocess exited with {}", sts);
-                            this.process_line(now, line);
+                            let display = ofmt!(&now, "subprocess exited with {}", sts);
+                            this.process_line_displayed(now, line, Some(display));
                             *this.duration = Some(&now - this.start);
                             // Sleeping starts now
                             *this.start = now;
