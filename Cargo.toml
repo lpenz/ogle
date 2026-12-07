@@ -3,6 +3,7 @@ name = "ogle"
 description = "Execute a command periodically, showing the output only when it changes"
 version = "2.3.8"
 edition = "2024"
+rust-version = "1.88"
 authors = ["Leandro Lisboa Penz <lpenz@lpenz.org>"]
 license = "MIT"
 readme = "README.md"

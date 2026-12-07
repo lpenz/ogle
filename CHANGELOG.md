@@ -14,6 +14,12 @@ line; individual commits of that kind are not listed.
   and the output that changed.
 - The subprocess exit status line now includes a timestamp.
 
+### Changed
+
+- Declared Rust 1.88 as the minimum supported Rust version in `Cargo.toml`,
+  so an incompatible toolchain fails with a clear error instead of a build
+  failure.
+
 ### Fixed
 
 - No longer panic when a subprocess output stream ends unexpectedly; the run
