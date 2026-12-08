@@ -22,10 +22,10 @@ is also shown, as a countdown. If the command returns an error to the
 shell, the error value is displayed.
 
 ogle also supports limited interactive control with one-character
-commands followed by ENTER:
+commands, which take effect immediately:
 
-- `k`: kill the subprocess and quit.
-- `q`: quit after when the process is no longer running.
+- `k` (or CTRL+C): kill the subprocess and quit.
+- `q` (or CTRL+D): let the current execution finish, then quit.
 
 ## Installation
 
@@ -57,8 +57,8 @@ shell. We can divide it in the following layers:
   - [`term_wrapper`]: implements terminal functions, mostly for
     output. As we are currently wrapping [`crossterm`].
   - [`user_wrapper`]: abstract user interaction. At the moment, we
-    just monitor `stdin` in line mode, and ogle exits gracefully
-    when that's detected.
+    put the terminal in raw mode and monitor single key presses,
+    without waiting for ENTER.
   - [`time_wrapper`]: home of the
     [`Instant`](time_wrapper::Instant) and
     [`Duration`](time_wrapper::Duration) types, which use types
