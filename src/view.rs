@@ -209,6 +209,9 @@ impl<SI: SysApi> Stream for View<SI> {
                             self.poll_next(cx)
                         }
                         EData::Done(sts) => {
+                            // This line closes the run for the differ: it is what
+                            // makes a run with fewer trailing lines than the
+                            // previous one look changed.
                             let line = ofmt_timeless!("subprocess exited with {}", sts);
                             let display = ofmt!(&now, "subprocess exited with {}", sts);
                             this.process_line_displayed(now, line, Some(display));
