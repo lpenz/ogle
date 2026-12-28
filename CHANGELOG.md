@@ -8,6 +8,8 @@ line; individual commits of that kind are not listed.
 
 ## [Unreleased]
 
+## [2.3.9] - 2026-12-28
+
 ### Added
 
 - Print a `<O> <time> change detected` line before the reprint of the command
@@ -26,6 +28,8 @@ line; individual commits of that kind are not listed.
   is finished gracefully instead.
 - Generate the man page and shell completions in the Cargo profile directory
   with the new `OUT_DIR` layout, fixing packaging.
+- Corrected the long `--help` text (and man page) to describe the actual
+  interactive keys.
 
 ## [2.3.8] - 2026-04-13
 

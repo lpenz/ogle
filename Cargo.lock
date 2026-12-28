@@ -975,7 +975,7 @@ dependencies = [
 
 [[package]]
 name = "ogle"
-version = "2.3.8"
+version = "2.3.9"
 dependencies = [
  "clap",
  "clap2man",
