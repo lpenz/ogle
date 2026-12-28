@@ -13,23 +13,23 @@ categories = ["command-line-utilities"]
 keywords = ["watch", "command-line"]
 
 [dependencies]
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 color-eyre = "0.6.5"
-tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "io-std", "tracing"] }
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread", "io-std", "tracing"] }
 tokio-stream = { version = "0.1.19", features = ["io-util"] }
 tokio-process-stream = "0.4.1"
-tracing = { version = "0.1.44", features = ["log"] }
-tracing-subscriber = { version = "0.3.23", features = ["env-filter", "tracing-log", "fmt"] }
+tracing = { version = "0.1.45", features = ["log"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "tracing-log", "fmt"] }
 enum_dispatch = "0.3.13"
-pin-project = "1.1.13"
+pin-project = "1.2.0"
 crossterm = { version = "0.29.0", features = ["event-stream"] }
 console-subscriber = { version = "0.5.0", optional = true }
-nix = { version = "0.31.3", features = ["signal"] }
-jiff = "1.0.2"
+nix = { version = "0.32.0", features = ["signal"] }
+jiff = "1.1.1"
 
 [build-dependencies]
-clap = { version = "4.6.7", features = ["derive"] }
-clap_complete = "4.6.11"
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6.12"
 clap2man = "0.1.1"
 color-eyre = "0.6.5"
 man = "0.3.0"
